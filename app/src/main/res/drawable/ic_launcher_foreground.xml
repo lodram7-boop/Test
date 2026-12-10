@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Golden wax seal ring centered inside 66dp safe zone (21..87) -->
+    <path
+        android:fillColor="#E5A900"
+        android:pathData="M54,23 A31,31 0 1,0 54,85 A31,31 0 1,0 54,23 Z" />
+    <path
+        android:fillColor="#14261C"
+        android:pathData="M54,27.5 A26.5,26.5 0 1,0 54,80.5 A26.5,26.5 0 1,0 54,27.5 Z" />
+    <!-- 4-pointed golden compass star + Czech KČT trail mark -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M54,31 L58.6,47.4 L75,52 L58.6,56.6 L54,73 L49.4,56.6 L33,52 L49.4,47.4 Z" />
+    <!-- Center KČT red-white blaze accent -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,47 L60,47 L60,57 L48,57 Z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M48,50.3 L60,50.3 L60,53.7 L48,53.7 Z" />
+</vector>

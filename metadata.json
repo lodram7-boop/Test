@@ -1,0 +1,6 @@
+{
+  "name": "Rok na značkách",
+  "description": "Celoroční turistický deník a dobrodružství pro Radka a Ladu na rok 2027 s 12 měsíčními trasami, slepými mapami, kvízy, odznaky a pamětním diplomem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

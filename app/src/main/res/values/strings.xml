@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Rok na značkách</string>
+    <string name="app_subtitle">Radek &amp; Lada • 2027</string>
+    <string name="nav_routes">Trasy</string>
+    <string name="nav_badges">Odznaky</string>
+    <string name="nav_diploma">Diplom 2027</string>
+    <string name="cd_settings">Nastavení a záloha</string>
+    <string name="cd_time_simulator">Simulátor času a testovací režim</string>
+    <string name="cd_close">Zavřít</string>
+    <string name="cd_app_emblem">Znak Rok na značkách 2027</string>
+    <string name="cd_trip_photo">Fotka z výletu</string>
+    <string name="cd_zoom_in">Přiblížit</string>
+    <string name="cd_zoom_out">Oddálit</string>
+    <string name="cd_offline">Offline režim</string>
+</resources>
