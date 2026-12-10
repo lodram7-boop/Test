@@ -12,6 +12,50 @@ jobs:
     steps:
       - name: Stažení repozitáře
         uses: actions/checkout@v4
+       name: Build Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Stažení repozitáře
+        uses: actions/checkout@v4
+
+      - name: Kontrola API klíčů v kódu
+        run: |
+          if grep -rnE "AIza[0-9A-Za-z_-]{35}" app public 2>/dev/null; then
+            echo "CHYBA: V kódu byl nalezen pravděpodobný API klíč! Sestavení zastaveno."
+            exit 1
+          fi
+          echo "Kontrola OK: Žádný API klíč nenalezen."
+
+      - name: Nastavení Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Vygenerování testovacího debug.keystore
+        run: |
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Nastavení práv pro gradlew
+        run: chmod +x gradlew
+
+      - name: Sestavení Debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Nahrání výsledného APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk 
       - name: Kontrola API klíčů v kódu
         run: |
           if grep -rnE "AIza[0-9A-Za-z_-]{35}" app public 2>/dev/null; then
